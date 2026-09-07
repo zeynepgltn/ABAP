@@ -2770,12 +2770,8 @@
     <item>
      <ID>I</ID>
      <KEY>001</KEY>
-     <LENGTH>10</LENGTH>
-    </item>
-    <item>
-     <ID>I</ID>
-     <KEY>002</KEY>
-     <LENGTH>10</LENGTH>
+     <ENTRY>Fonksiyon numarası bulunamadı!</ENTRY>
+     <LENGTH>60</LENGTH>
     </item>
     <item>
      <ID>R</ID>

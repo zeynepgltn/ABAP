@@ -349,6 +349,11 @@ FORM get_smartform.
     IMPORTING
       fm_name  = fm_name.
 
+  IF sy-subrc <> 0.
+    MESSAGE 'Fonksiyon numarası bulunamadı!'(001) TYPE 'W'.
+    RETURN.
+  ENDIF.
+
   ls_control_param-no_dialog = 'X'.
   ls_control_param-preview   = 'X'.
   ls_control_param-getotf    = ' '.

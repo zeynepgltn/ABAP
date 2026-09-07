@@ -10,6 +10,14 @@
 *& <--  p2        text
 *&---------------------------------------------------------------------*
 FORM get_data .
+  IF s_vbeln[] IS INITIAL.
+    s_vbeln-sign   = 'I'.
+    s_vbeln-option = 'BT'.
+    s_vbeln-low    = '0000000000'.
+    s_vbeln-high   = '9999999999'.
+    APPEND s_vbeln.
+  ENDIF.
+
   SELECT v~vbeln,
          va~posnr,
          va~kdmat,
@@ -29,12 +37,13 @@ FORM get_data .
       LEFT JOIN kna1 AS k ON v~kunnr = k~kunnr
       LEFT JOIN prcd_elements AS p ON p~knumv = v~knumv
                                    AND kschl EQ 'ZF01'
+      WHERE v~vbeln IN @s_vbeln
       INTO TABLE @gt_alv.
 
   " ALV Sıralaması
   SORT gt_alv BY vbeln DESCENDING posnr ASCENDING.
 
-  " *** DÜZELTME: LVC değil, SLIS tipleri kullanın ***
+  " *** DÜZELTME: LVC değil, SLIS***
   DATA: lt_cell_color TYPE slis_t_specialcol_alv,
         ls_cell_color TYPE slis_specialcol_alv.
 
@@ -76,20 +85,27 @@ ENDFORM.
 *& -->  p1        text
 *& <--  p2        text
 *&---------------------------------------------------------------------*
-FORM set_fc .
-  CALL FUNCTION 'REUSE_ALV_FIELDCATALOG_MERGE'
-    EXPORTING
-      i_program_name   = sy-repid
-      i_structure_name = 'ZGZ_RALV_02'
-      i_inclname       = sy-repid
-    CHANGING
-      ct_fieldcat      = gt_fcat.
+FORM set_fc.
+  CLEAR gt_fcat.
 
-  LOOP AT gt_fcat ASSIGNING FIELD-SYMBOL(<fs_fcat>).
-    IF <fs_fcat>-fieldname = 'VKORG' OR <fs_fcat>-fieldname = 'WAERS' OR <fs_fcat>-fieldname = 'MEINS'.
-      <fs_fcat>-no_out = 'X'.
-    ENDIF.
-  ENDLOOP.
+  DEFINE add_fcat.
+    CLEAR gs_fcat.
+    gs_fcat-fieldname = &1.
+    gs_fcat-seltext_m = &2.
+    gs_fcat-outputlen = &3.
+    APPEND gs_fcat TO gt_fcat.
+  END-OF-DEFINITION.
+
+  add_fcat: 'VBELN'  'Satış Belgesi'   10,
+            'POSNR'  'Kalem'            6,
+            'KDMAT'  'Müşteri Malz.'   18,
+            'MATNR'  'Malzeme No'      18,
+            'MAKTX'  'Malzeme Tanımı'  30,
+            'KUNNR'  'Müşteri No'      10,
+            'KWMENG' 'Miktar'          13,
+            'KBETR'  'Birim Fiyat'     11,
+            'NETWR'  'Net Değer'       13.
+
 ENDFORM.
 
 *&---------------------------------------------------------------------*
@@ -109,7 +125,6 @@ FORM set_layout .
   gs_layout-box_fieldname = 'SELKZ'.
 ENDFORM.
 
-
 *&---------------------------------------------------------------------*
 *& Form status
 *&---------------------------------------------------------------------*
@@ -121,7 +136,6 @@ ENDFORM.
 FORM set_status USING pt_extab TYPE slis_t_extab.
   SET PF-STATUS 'Z100' EXCLUDING pt_extab.
 ENDFORM.
-
 
 *&---------------------------------------------------------------------*
 *& Form USER_COMMAND
@@ -338,63 +352,49 @@ FORM display_alv.
 
   CALL FUNCTION 'REUSE_ALV_LIST_DISPLAY'
     EXPORTING
-*     I_INTERFACE_CHECK  = ' '
-*     I_BYPASSING_BUFFER =
-*     I_BUFFER_ACTIVE    = ' '
-      i_callback_program = sy-repid
-*     I_CALLBACK_PF_STATUS_SET       = ' '
-*     I_CALLBACK_USER_COMMAND        = 'USER_COMMAND'
-*     I_STRUCTURE_NAME   =
-      is_layout          = gs_layout
-      it_fieldcat        = gt_fcat
-*      it_excluding       = gt_exclude
-*     IT_SPECIAL_GROUPS  =
-*      it_sort            = gt_sort          " Sort criteria for first list display
-*     it_filter          = gt_filter        " Filter criteria for first list output
-*     IS_SEL_HIDE        =
-*     I_DEFAULT          = 'X'
-*      i_save             = 'A'           " Variants can be saved
-*      is_variant         = gs_variant
-*     IT_EVENTS          =
-*     IT_EVENT_EXIT      =
-*     IS_PRINT           =
-*     IS_REPREP_ID       =
-*     I_SCREEN_START_COLUMN          = 0
-*     I_SCREEN_START_LINE            = 0
-*     I_SCREEN_END_COLUMN            = 0
-*     I_SCREEN_END_LINE  = 0
-*     IR_SALV_LIST_ADAPTER           =
-*     IT_EXCEPT_QINFO    =
-*     I_SUPPRESS_EMPTY_DATA          = ABAP_FALSE
-*     IO_SALV_ADAPTER    =
+*     I_INTERFACE_CHECK        = ' '
+*     I_BYPASSING_BUFFER       =
+*     I_BUFFER_ACTIVE          = ' '
+      i_callback_program       = sy-repid
+      i_callback_pf_status_set = 'SET_STATUS'
+      i_callback_user_command  = 'USER_COMMAND'
+*     I_STRUCTURE_NAME         =
+      is_layout                = gs_layout
+      it_fieldcat              = gt_fcat
+*     it_excluding             = gt_exclude
+*     IT_SPECIAL_GROUPS        =
+*     it_sort                  = gt_sort          " Sort criteria for first list display
+*     it_filter                = gt_filter        " Filter criteria for first list output
+*     IS_SEL_HIDE              =
+*     I_DEFAULT                = 'X'
+*     i_save                   = 'A'           " Variants can be saved
+*     is_variant               = gs_variant
+*     IT_EVENTS                =
+*     IT_EVENT_EXIT            =
+*     IS_PRINT                 =
+*     IS_REPREP_ID             =
+*     I_SCREEN_START_COLUMN    = 0
+*     I_SCREEN_START_LINE      = 0
+*     I_SCREEN_END_COLUMN      = 0
+*     I_SCREEN_END_LINE        = 0
+*     IR_SALV_LIST_ADAPTER     =
+*     IT_EXCEPT_QINFO          =
+*     I_SUPPRESS_EMPTY_DATA    = ABAP_FALSE
+*     IO_SALV_ADAPTER          =
 * IMPORTING
-*     E_EXIT_CAUSED_BY_CALLER        =
-*     ES_EXIT_CAUSED_BY_USER         =
+*     E_EXIT_CAUSED_BY_CALLER  =
+*     ES_EXIT_CAUSED_BY_USER   =
     TABLES
-      t_outtab           = gt_alv_display
+      t_outtab                 = gt_alv_display
     EXCEPTIONS
-      program_error      = 1
-      OTHERS             = 2.
+      program_error            = 1
+      OTHERS                   = 2.
 
-*  CALL FUNCTION 'REUSE_ALV_GRID_DISPLAY'
-*    EXPORTING
-*      i_callback_program = sy-repid          " Name of the calling program
-*      is_layout          = gs_layout        " List layout specifications
-*      it_fieldcat        = gt_fcat          " Field catalog with field descriptions
-*      it_excluding       = gt_exclude       " Table of inactive function codes
-*      it_sort            = gt_sort          " Sort criteria for first list display
-*      it_filter          = gt_filter        " Filter criteria for first list output
-*      i_save             = 'A'           " Variants can be saved
-*      is_variant         = gs_variant                  " Variant information
-*     i_screen_start_column       = 40                " Coordinates for list in dialog box
-*     i_screen_start_line         = 5                " Coordinates for list in dialog box
-*     i_screen_end_column         = 100                " Coordinates for list in dialog box
-*     i_screen_end_line  = 20                " Coordinates for list in dialog box
-*    TABLES
-*      t_outtab           = gt_alv_display   " Table with data to be displayed
-*    EXCEPTIONS
-*      program_error      = 1                " Program errors
-*      OTHERS             = 2.
+  IF sy-subrc <> 0.
+    MESSAGE ID sy-msgid TYPE 'I' NUMBER sy-msgno
+      WITH sy-msgv1 sy-msgv2 sy-msgv3 sy-msgv4
+      DISPLAY LIKE 'E'.
+  ENDIF.
 ENDFORM.
 
 *&---------------------------------------------------------------------*

@@ -2,6 +2,7 @@
 *& Include          ZGZ_RA_TOP
 *&---------------------------------------------------------------------*
 TYPE-POOLS: truxs.
+DATA vbeln TYPE vbeln_va.
 
 TYPES: BEGIN OF ty_alv,
          vbeln  TYPE vbak-vbeln,
@@ -46,15 +47,15 @@ DATA: gs_layout TYPE slis_layout_alv.
 
 DATA: gs_cell_color TYPE slis_specialcol_alv.
 
-DATA: gt_exclude TYPE slis_t_extab,
-      gs_exclude TYPE slis_extab,
-      gt_sort    TYPE slis_t_sortinfo_alv,
-      gs_sort    TYPE slis_sortinfo_alv,
-      gt_filter  TYPE slis_t_filter_alv,
-      gs_filter  TYPE slis_filter_alv,
-      gs_variant TYPE disvariant,
+DATA: gt_exclude     TYPE slis_t_extab,
+      gs_exclude     TYPE slis_extab,
+      gt_sort        TYPE slis_t_sortinfo_alv,
+      gs_sort        TYPE slis_sortinfo_alv,
+      gt_filter      TYPE slis_t_filter_alv,
+      gs_filter      TYPE slis_filter_alv,
+      gs_variant     TYPE disvariant,
       gs_variant_get TYPE disvariant,
-      gv_exit TYPE char1.
+      gv_exit        TYPE char1.
 
 DATA: fm_name TYPE rs38l_fnam.
 
@@ -134,3 +135,5 @@ GET REFERENCE OF gt_excel INTO lr_data_ref.
 DATA: gt_fcat_lvc TYPE lvc_t_fcat.
 
 PARAMETERS: p_var TYPE disvariant-variant. "tablonun elementi
+
+SELECT-OPTIONS s_vbeln FOR vbeln.

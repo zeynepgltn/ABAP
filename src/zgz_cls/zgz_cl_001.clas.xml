@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_CLAS" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <VSEOCLASS>
+    <CLSNAME>ZGZ_CL_001</CLSNAME>
+    <LANGU>T</LANGU>
+    <DESCRIPT>ZGZ_CL_001</DESCRIPT>
+    <STATE>1</STATE>
+    <CLSCCINCL>X</CLSCCINCL>
+    <FIXPT>X</FIXPT>
+    <UNICODE>X</UNICODE>
+   </VSEOCLASS>
+   <DESCRIPTIONS>
+    <SEOCOMPOTX>
+     <CMPNAME>CV_NUMBER</CMPNAME>
+     <LANGU>T</LANGU>
+     <DESCRIPT>4 bayt işaretli tamsayı</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>NUMBER_TYP</CMPNAME>
+     <LANGU>T</LANGU>
+     <DESCRIPT>4 bayt işaretli tamsayı</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>SUM_NUMBER</CMPNAME>
+     <LANGU>T</LANGU>
+     <DESCRIPT>SUM NUMBERS</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>SUM_NUMBERS</CMPNAME>
+     <LANGU>T</LANGU>
+     <DESCRIPT>SUM NUMBERS</DESCRIPT>
+    </SEOCOMPOTX>
+   </DESCRIPTIONS>
+   <DESCRIPTIONS_SUB>
+    <SEOSUBCOTX>
+     <CMPNAME>SUM_NUMBERS</CMPNAME>
+     <SCONAME>EV_RESULT</SCONAME>
+     <LANGU>T</LANGU>
+     <DESCRIPT>4 bayt işaretli tamsayı</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>SUM_NUMBERS</CMPNAME>
+     <SCONAME>IV_NUM1</SCONAME>
+     <LANGU>T</LANGU>
+     <DESCRIPT>4 bayt işaretli tamsayı</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>SUM_NUMBERS</CMPNAME>
+     <SCONAME>IV_NUM2</SCONAME>
+     <LANGU>T</LANGU>
+     <DESCRIPT>4 bayt işaretli tamsayı</DESCRIPT>
+    </SEOSUBCOTX>
+   </DESCRIPTIONS_SUB>
+  </asx:values>
+ </asx:abap>
+</abapGit>

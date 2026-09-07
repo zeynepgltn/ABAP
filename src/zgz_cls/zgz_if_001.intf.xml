@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_INTF" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <VSEOINTERF>
+    <CLSNAME>ZGZ_IF_001</CLSNAME>
+    <LANGU>T</LANGU>
+    <DESCRIPT>ZGZ_IF_001 : Interface</DESCRIPT>
+    <EXPOSURE>2</EXPOSURE>
+    <STATE>1</STATE>
+    <UNICODE>X</UNICODE>
+   </VSEOINTERF>
+   <DESCRIPTIONS>
+    <SEOCOMPOTX>
+     <CMPNAME>MULT_NUMBERS</CMPNAME>
+     <LANGU>T</LANGU>
+     <DESCRIPT>Multipy Number</DESCRIPT>
+    </SEOCOMPOTX>
+   </DESCRIPTIONS>
+   <DESCRIPTIONS_SUB>
+    <SEOSUBCOTX>
+     <CMPNAME>MULT_NUMBERS</CMPNAME>
+     <SCONAME>EV_RESULT</SCONAME>
+     <LANGU>T</LANGU>
+     <DESCRIPT>4 bayt işaretli tamsayı</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>MULT_NUMBERS</CMPNAME>
+     <SCONAME>IV_NUM1</SCONAME>
+     <LANGU>T</LANGU>
+     <DESCRIPT>4 bayt işaretli tamsayı</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>MULT_NUMBERS</CMPNAME>
+     <SCONAME>IV_NUM2</SCONAME>
+     <LANGU>T</LANGU>
+     <DESCRIPT>4 bayt işaretli tamsayı</DESCRIPT>
+    </SEOSUBCOTX>
+   </DESCRIPTIONS_SUB>
+  </asx:values>
+ </asx:abap>
+</abapGit>
