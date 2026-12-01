@@ -1,22 +1,22 @@
 # ABAP Geliştirme Reposu 
 
-Bu depo, SAP ABAP ortamında **Fiks Bilişim** bünyesinde (Şubat – Mayıs 2026) geliştirdiğim raporları, form tasarımlarını, interaktif ekran (dialog) programlamalarını ve veritabanı performans çalışmalarını içermektedir. Kodları, SAP sistemleri ile GitHub arasında versiyon kontrolü sağlamak amacıyla **abapGit** kullanarak aktardım.
+Bu depo, SAP ABAP ortamında **Fiks Bilişim** bünyesinde ESD sistemde geliştirdiğim raporları, form tasarımlarını, interaktif ekran (dialog) programlamalarını, üretim (PP) süreçlerini ve veritabanı performans çalışmalarını içermektedir. Kodları, SAP sistemleri ile GitHub arasında versiyon kontrolü sağlamak amacıyla **abapGit** kullanarak aktardım.
 
 ---
 
-## 📂 Proje Yapısı
+##  Proje Yapısı
 
 Kodları standart abapGit dizin hiyerarşisine uygun olarak `src/` klasörü altında modüler olarak ayırdım:
 
 | Klasör | İçerik |
 |---|---|
-| `zgz_dat/` | Veri tanımlamaları (Data definitions) ve global değişkenler |
-| `zgz_inc/` | Include programları ve alt rutinler |
-| `zgz_prg/` | Ana çalıştırılabilir (Executable) programlar ve modül havuzları |
+| `zgz_dat/` | Veri tanımlamaları (Data definitions), DDIC tabloları ve global değişkenler |
+| `zgz_inc/` | Include programları (`TOP`, `SUB`, `CLS`) ve alt rutinler |
+| `zgz_prg/` | Ana çalıştırılabilir (Executable) programlar, ekranlar ve modül havuzları |
 
 ---
 
-## 💼 Geliştirilen Projeler ve Teknik Kazanımlar
+##  Geliştirilen Projeler ve Teknik Kazanımlar
 
 ### 1. Çıktı Yönetimi ve Form Tasarımı (Smart Forms & Adobe Forms)
 
@@ -46,18 +46,19 @@ SD modülü için uçtan uca bir teklif-sipariş dönüşüm programı geliştir
 
 ### 4. Dinamik Ekran ve Dialog Programlama (Dynpro)
 
-Kullanıcı etkileşimli ekran tasarımları ve PBO/PAI modül işlemlerini kurguladım (`zgz_screen`, `zgz_screen_001`, `ZGZ_SCREEN_002`):
+Kullanıcı etkileşimli ekran tasarımları ve PBO/PAI modül işlemlerini kurguladım (`zgz_screen`, `zgz_screen_001`, `ZGZ_SCREEN_002`, `zgz_pp_p_002` + `screen_0100`):
 
 - Seçim ekranlarında radio button seçimine bağlı olarak ekran alanlarının (`screen-group1`) `LOOP AT SCREEN` ile dinamik aktif/pasif kontrolünü sağladım.
-- Kayıt ekleme, silme ve güncelleme işlemlerini tek ekran (0200) üzerinde mod flag'i (I/D/U) ile yöneten modüler bir dialog programı geliştirdim.
+- Kayıt ekleme, silme ve güncelleme işlemlerini tek ekran (0100 / 0200) üzerinde mod flag'i (I/D/U) ile yöneten modüler bir dialog programı geliştirdim.
 - **Enqueue/Dequeue** mekanizmasıyla kayıt kilitleme, F4 takvim desteği, ID Search Help ve şirket kodu filtreli arama yardımı entegrasyonlarını tamamladım.
 - Maaş yönetimi için +50/-50 butonları ve güncelleme sonrası şirket tablosundaki maaş hacmini fark üzerinden güncelleyen bir kontrol mekanizması kurdum.
 - ALV raporunu `CL_GUI_ALV_GRID` ile Docking Container kullanarak log tablosu üzerinden listeledim.
 
-### 5. Ürün Ağacı (BOM) Kopyalama Motoru
+### 5. Ürün Ağacı (BOM) ve Üretim Kokpiti (PP)
 
 - **Derin Bileşen Doğrulama (Deep Validation):** Kopyalanacak ürün ağacının tüm bileşenlerinin hedef üretim yerinde (MARC) tanımlı olup olmadığını `BINARY SEARCH` ile optimize edilmiş toplu SELECT sorguları ile kontrol ettim.
 - `MAST` ve `STKO` tablolarından ana miktar (BMENG) verilerini çekip BICS yapılarına entegre ederek `CSAP_MAT_BOM_CREATE` BAPI'si ile kopyalama işlemini tamamladım.
+- **PP Kokpit ve Konfigürasyon (`zpp_kokpit`, `zgz_pp_p_002`, `zgz_pp_vc_cfg`, `zco_t_0003`):** Üretim süreçlerine yönelik kokpit ve konfigürasyon yapılarını modüler `TOP` / `SUB` / `CLS` include mimarisiyle kurguladım.
 
 ### 6. Modern ABAP ve Performans Odaklı Veritabanı İşlemleri
 
@@ -67,7 +68,7 @@ Kullanıcı etkileşimli ekran tasarımları ve PBO/PAI modül işlemlerini kurg
 
 ### 7. Excel Tabanlı Satınalma Talebi Oluşturma (`ZGZ_P_SAT_EXCEL`)
 
-MM modülü için Excel'den toplu Satınalma Talebi (SAT) oluşturan, uçtan uca OOP mimarisiyle yazılmış bir program geliştirdim.
+MM modülü için Excel'den toplu Satınalma Talebi (SAT) oluşturan, uçtan uca OOP mimarisiyle (`zgz_i_sat_excel_top`, `zgz_i_sat_excel_cls`, `zgz_p_sat_excel`) yazılmış bir program geliştirdim.
 
 Programın akışı seçim ekranıyla başlıyor: kullanıcı `AT SELECTION-SCREEN ON VALUE-REQUEST` ile tetiklenen F4 arama yardımı sayesinde masaüstünden bir `.xlsx` dosyası seçiyor, ardından seçim ekranına eklediğim `SABLOND` fonksiyon tuşuyla aynı yapıyı boş şablon olarak bilgisayarına indirebiliyor. Yükleme tarafında `cl_fdt_xl_spreadsheet` sınıfının hücreleri tipli okuması sayesinden `DESCRIBE FIELD` gereksinimleri ortadan kalktı; tarih alanlarında önce `CONVERT_DATE_TO_INTERNAL` fonksiyon modülü deneniyor, başarısız olursa nokta/tire/bölü işaretleri temizlenerek 8 karakterli formata manuel dönüşüm yapılıyor. Kolon kaymalarını önlemek için `ASSIGN COMPONENT` döngüsünde +2 ofset algoritması kurgulandı; `LIGHT` ve `SELKZ` alanları atlanarak veriler doğru sütunlara yerleşiyor.
 
@@ -75,15 +76,15 @@ Veriler yüklendikten sonra program `CALL SCREEN 0100` ile ALV ekranına geçiyo
 
 ### 8. Dinamik Programlama, Excel I/O ve Mail Entegrasyonu
 
-Jenerik ve tekrar kullanılabilir (reusable) metotlar tasarladım:
+Jenerik ve tekrar kullanılabilir (reusable) metotlar tasarladım (`zgz_p_excel_cikti` ve ilgili `top`/`sub`/`cls` include'ları, `zgz_p_mail`, `zgz_graphics_download`):
 
 - **Dinamik Veri İşleme:** `TYPE REF TO data` ve `FIELD-SYMBOLS` kullanarak, farklı tablo yapılarını (Satış, Satınalma vb.) tek bir metot üzerinden işleyebilen esnek bir mimari kurdum.
-- **Gelişmiş Excel İndirme (abap2xlsx):** `cl_fdt_xl_spreadsheet` sınıfı ve XSTRING dönüşümleriyle kolonları dinamik olarak okuyan tipli Excel Upload/Download mekanizmaları geliştirdim. Logo (MIME Repository), hücre birleştirme, dinamik stil tanımlamaları (renk, font, sayı formatı) ve sütun genişlikleri içeren profesyonel Excel çıktıları ürettim. `GUI_DOWNLOAD` için Türkçe karakter uyumluluğu adına codepage `4110` parametresini kullandım.
-- **BCS Mail Gönderimi:** ALV raporlarını Excel eki olarak `cl_bcs` / `cl_document_bcs` sınıflarıyla gönderdim. Alıcıları statik yazmak yerine `zgz_mail_list` bakım tablosundan okuyarak TO/CC ayrımını dinamik olarak yönettim. `POPUP_TO_GET_VALUE` ile anlık manuel alıcı girişi ve HTML gövdeli (`build_html_table`) renkli tablo içerikli mail gönderimi de kurguladım.
+- **Gelişmiş Excel İndirme (abap2xlsx):** `cl_fdt_xl_spreadsheet` sınıfı ve XSTRING dönüşümleriyle kolonları dinamik olarak okuyan tipli Excel Upload/Download mekanizmaları geliştirdim. Logo (MIME Repository / `zgz_graphics_download`), hücre birleştirme, dinamik stil tanımlamaları (renk, font, sayı formatı) ve sütun genişlikleri içeren profesyonel Excel çıktıları ürettim. `GUI_DOWNLOAD` için Türkçe karakter uyumluluğu adına codepage `4110` parametresini kullandım.
+- **BCS Mail Gönderimi (`zgz_p_mail`):** ALV raporlarını Excel eki olarak `cl_bcs` / `cl_document_bcs` sınıflarıyla gönderdim. Alıcıları statik yazmak yerine `zgz_mail_list` bakım tablosundan okuyarak TO/CC ayrımını dinamik olarak yönettim. `POPUP_TO_GET_VALUE` ile anlık manuel alıcı girişi ve HTML gövdeli (`build_html_table`) renkli tablo içerikli mail gönderimi de kurguladım.
 
 ### 9. Nesne Yönelimli (OOP) ABAP Mimarisi
 
-Tüm eski tip FORM/PERFORM yapılarını `lcl_controller` sınıfına taşıyarak modern OOP tasarımına geçtim:
+Tüm eski tip FORM/PERFORM yapılarını OOP sınıflarına (`zgz_p_oop`, `zgz_p_oop_top`, `zgz_p_oop_cls`) taşıyarak modern OOP tasarımına geçtim:
 
 - `cl_event_receiver` sınıfı altında `handle_toolbar`, `handle_user_command`, `handle_hotspot_click`, `handle_double_click`, `handle_data_changed`, `handle_onf4`, `handle_top_of_page` gibi kapsamlı event handler metotları kodladım.
 - Singleton tasarım kalıbıyla `cl_controller` sınıfını yönettim; `EXPORTING`, `IMPORTING`, `CHANGING`, `RETURNING` parametreleriyle metotlar arası veri alışverişini modüler hale getirdim.
@@ -95,17 +96,17 @@ Tüm eski tip FORM/PERFORM yapılarını `lcl_controller` sınıfına taşıyara
 - **RAG ve Vektör Veritabanı:** ABAP kod parçacıklarını `RecursiveCharacterTextSplitter` (METHOD/CLASS ayraçlı) ile bölerek FAISS vektör veritabanına indeksleyip bağlam farkındalıklı kod taşıma ve mimari özetleme Agent'ları uyguladım.
 - **VS Code ABAP Agent Ekosistemi:** `#tasi` (kod modernizasyonu) ve `#taslak_olustur` (mimari plan) komutları ile `@Musteri_A` (7.40+ Modern) / `@Musteri_B` (legacy syntax) gibi müşteri profili etiketlerinden oluşan bir kural seti ekosistemi tasarladım.
 
+### 11. SD Programı (`ZGZ_P_TEKLIF_SIPARIS`)
 
-11. SD Programı
 ZGZ_P_TEKLIF_SIPARIS programı geliştirdim.
-SD Cockpit Arayüzü: Container Splitter ile bölünmüş dinamik ekranda Hotspot izleme mekanizması kurarak seçilen teklife ait VBAP kalem detaylarının anlık görüntülenmesini sağladım.
-Validasyon ve İş Mantığı: FOR ALL ENTRIES ve REDUCE operatörleriyle derin doğrulama katmanı entegre ettim. SD belge akışı (VBFA) üzerinden "Açık Miktar" ve birim fiyat hesaplamalarını otomatikleştirdim.
-Süreç Otomasyonu ve BAPI: BAPI_SALESORDER_CREATEFROMDAT2 ve BAPI_SALESORDER_CHANGE entegrasyonuyla Oluştur/Güncelle operasyon modlarını hayata geçirdim. Dinamik koşul eşlemesiyle (ZLST) NETWR hesaplamalarındaki hassasiyet hatalarını giderdim. Programı özel işlem kodu ZSDT1'e bağladım.
-Uzun Metin ve Bildirimler: READ_TEXT / SAVE_TEXT modülleri aracılığıyla tekliften siparişe başlık metni replikasyonunu otomatikleştirdim. ADR6-SMTP_ADDR üzerinden dinamik e-posta bildirimi için Z bakım tablosu oluşturdum.
+- **SD Cockpit Arayüzü:** Container Splitter ile bölünmüş dinamik ekranda Hotspot izleme mekanizması kurarak seçilen teklife ait VBAP kalem detaylarının anlık görüntülenmesini sağladım.
+- **Validasyon ve İş Mantığı:** FOR ALL ENTRIES ve REDUCE operatörleriyle derin doğrulama katmanı entegre ettim. SD belge akışı (VBFA) üzerinden "Açık Miktar" ve birim fiyat hesaplamalarını otomatikleştirdim.
+- **Süreç Otomasyonu ve BAPI:** BAPI_SALESORDER_CREATEFROMDAT2 ve BAPI_SALESORDER_CHANGE entegrasyonuyla Oluştur/Güncelle operasyon modlarını hayata geçirdim. Dinamik koşul eşlemesiyle (ZLST) NETWR hesaplamalarındaki hassasiyet hatalarını giderdim. Programı özel işlem kodu ZSDT1'e bağladım.
+- **Uzun Metin ve Bildirimler:** READ_TEXT / SAVE_TEXT modülleri aracılığıyla tekliften siparişe başlık metni replikasyonunu otomatikleştirdim. ADR6-SMTP_ADDR üzerinden dinamik e-posta bildirimi için Z bakım tablosu oluşturdum.
 
 ---
 
-## ⚙️ Kurulum ve Kullanım (abapGit)
+##  Kurulum ve Kullanım (abapGit)
 
 Bu depodaki kodları kendi SAP sisteminize çekmek için:
 
