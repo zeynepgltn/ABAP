@@ -49,7 +49,6 @@ CLASS cl_main DEFINITION.
           ms_variant   TYPE disvariant.
 
     METHODS:
-      initialization,
       at_selection_screen,
       at_selection_screen_valreq IMPORTING iv_field TYPE clike,
       run,
@@ -71,7 +70,6 @@ CLASS cl_main DEFINITION.
         IMPORTING e_object,
       handler_user_command FOR EVENT user_command OF cl_gui_alv_grid
         IMPORTING e_ucomm.
-    "show_messages IMPORTING it_messages TYPE bapiret2_t.
 
   PROTECTED SECTION.
   PRIVATE SECTION.

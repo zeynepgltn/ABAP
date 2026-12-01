@@ -11,7 +11,6 @@ INCLUDE zgz_i_sat_excel_sub.
 
 INITIALIZATION.
   go_obj = cl_main=>create_instance( ).
-  go_obj->initialization( ).
 
 AT SELECTION-SCREEN.
   go_obj->at_selection_screen( ).

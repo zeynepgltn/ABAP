@@ -10,9 +10,6 @@ CLASS cl_main IMPLEMENTATION.
     r_obj = mo_instance.
   ENDMETHOD.
 
-  METHOD initialization.
-  ENDMETHOD.
-
   METHOD at_selection_screen.
     CASE sy-ucomm.
       WHEN 'SABLOND'.
@@ -32,7 +29,7 @@ CLASS cl_main IMPLEMENTATION.
       EXCEPTIONS OTHERS            = 5 ).
 
     IF lv_rc = 1.
-      p_file = lt_filetable[ 1 ]-filename.
+      p_file = VALUE #( lt_filetable[ 1 ]-filename OPTIONAL ).
     ENDIF.
   ENDMETHOD.
 
@@ -262,12 +259,12 @@ CLASS cl_main IMPLEMENTATION.
     GET REFERENCE OF mt_alv_data INTO lr_data.
 
     DATA(lt_fcat_download) = mt_fieldcat.
-    DELETE lt_fcat_download WHERE fieldname = 'LIGHT'
-                                  OR fieldname = 'SELKZ'.
+    DELETE lt_fcat_download WHERE fieldname = 'LIGHT' OR fieldname = 'SELKZ'.
 
 
     me->get_xstring(
-      EXPORTING it_data = lr_data it_fcat = lt_fcat_download
+      EXPORTING it_data = lr_data
+        it_fcat = lt_fcat_download
       IMPORTING ev_xstring = lv_xstring ).
 
     CALL FUNCTION 'SCMS_XSTRING_TO_BINARY'
@@ -291,7 +288,8 @@ CLASS cl_main IMPLEMENTATION.
 
   METHOD get_xstring.
     DATA(lo_result) = cl_salv_ex_util=>factory_result_data_table(
-      r_data = it_data t_fieldcatalog = it_fcat ).
+      r_data = it_data
+      t_fieldcatalog = it_fcat ).
 
     cl_salv_bs_tt_util=>if_salv_bs_tt_util~transform(
       EXPORTING r_result_data = lo_result
@@ -308,7 +306,6 @@ CLASS cl_main IMPLEMENTATION.
           lt_accountx TYPE TABLE OF bapimereqaccountx,
           lt_text     TYPE TABLE OF bapimereqheadtext,
           lt_itemtext TYPE TABLE OF bapimereqitemtext,
-          "lt_extension TYPE TABLE OF bapi_te_mereqitem,
           lt_return   TYPE TABLE OF bapiret2,
           lv_number   TYPE banfn,
           lv_item_no  TYPE bnfpo.
